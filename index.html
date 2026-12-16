@@ -89,8 +89,16 @@
   .feat span{color:var(--muted);font-size:16px}
 
   /* price */
-  .price-box{max-width:520px;margin:0 auto;background:var(--green-dark);color:#fff;border-radius:24px;padding:40px 36px;text-align:center;
-    box-shadow:0 24px 50px rgba(29,71,52,.3)}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:stretch}
+  .price-box{background:var(--green-dark);color:#fff;border-radius:24px;padding:40px 32px;text-align:center;
+    box-shadow:0 24px 50px rgba(29,71,52,.3);display:flex;flex-direction:column}
+  .price-box ul{flex:1}
+  .price-box.light{background:var(--paper);color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .price-box.light h3{color:var(--green-dark)}
+  .price-box.light li{border-bottom-color:var(--line)}
+  .price-box.light li:before{color:var(--green)}
+  .price-box .tag{align-self:center;background:var(--gold);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+  .extra{text-align:center;color:var(--muted);max-width:640px;margin:28px auto 0;font-size:16px}
   .price-box h3{color:var(--gold-light);font-size:24px}
   .price{font-family:Georgia,serif;font-size:56px;font-weight:700;margin:6px 0 0}
   .price-old{opacity:.6;text-decoration:line-through;font-size:22px;margin-right:10px}
@@ -121,7 +129,7 @@
     .hero .wrap,.example .wrap{grid-template-columns:1fr}
     .hero-art{order:-1}
     .hero-art svg{width:min(240px,60vw)}
-    .steps,.features{grid-template-columns:1fr}
+    .steps,.features,.prices{grid-template-columns:1fr}
     header .btn.small{display:none}
   }
 </style>
@@ -133,7 +141,7 @@
   1. BUY_LINK — ссылка на оплату. Пока ведёт в бота: https://t.me/istoriya_zhizni_bot?start=buy
      Когда подключите ЮKassa, замените на платёжную ссылку.
   2. Цена: блок class="price". Зачёркнутую «старую» цену ставьте, только если товар реально продавался по ней.
-  3. В подвале: ФИО самозанятого, ИНН, e-mail, ссылки на оферту и политику.
+  3. В подвале: ФИО самозанятого, ИНН, контакт поддержки, ссылки на оферту и политику.
 -->
 
 <header>
@@ -201,7 +209,7 @@
       <div class="card">
         <div class="num">3</div>
         <h3>Через год — книга</h3>
-        <p>Все истории и фотографии собираются в книгу в твёрдой обложке. А пока вы читаете каждую новую историю, как только она появится.</p>
+        <p>Все истории и фотографии собираются в книгу — в PDF или в твёрдой обложке. А пока вы читаете каждую новую историю, как только она появится.</p>
       </div>
     </div>
   </div>
@@ -241,23 +249,38 @@
 <section id="price">
   <div class="wrap">
     <h2>Стоимость</h2>
-    <p class="sub">Один платёж — целый год историй и книга в подарок.</p>
-    <div class="price-box">
-      <h3>Книга жизни на год</h3>
-      <div class="price">3 990 ₽</div>
-      <div class="price-note">за год историй и книгу</div>
-      <ul>
-        <li>52 вопроса — по одному в неделю</li>
-        <li>Ответы голосом или текстом, с фотографиями</li>
-        <li>Расшифровка и бережная редактура каждой истории</li>
-        <li>Новые истории приходят вам сразу</li>
-        <li>Свои вопросы и приглашения для родственников</li>
-        <li>Печатная книга в твёрдой обложке</li>
-        <li>Подарочный сертификат с QR-кодом</li>
-      </ul>
-      <a class="btn gold" href="https://t.me/istoriya_zhizni_bot?start=buy">Подарить Книгу жизни</a>
-      <div class="deadline">Сертификат приходит сразу — успеете вручить к празднику</div>
+    <p class="sub">Один платёж — целый год историй. Выберите, нужна ли печатная книга.</p>
+    <div class="prices">
+      <div class="price-box light">
+        <h3>Цифровая</h3>
+        <div class="price">2 990 ₽</div>
+        <div class="price-note">год историй и книга в PDF</div>
+        <ul>
+          <li>52 вопроса — по одному в неделю</li>
+          <li>Ответы голосом или текстом, с фотографиями</li>
+          <li>Расшифровка и бережная редактура каждой истории</li>
+          <li>Новые истории приходят вам сразу</li>
+          <li>Свои вопросы и приглашения для родственников</li>
+          <li>Готовая книга в PDF — для чтения и своей печати</li>
+          <li>Подарочный сертификат с QR-кодом</li>
+        </ul>
+        <a class="btn" href="https://t.me/istoriya_zhizni_bot?start=buy_digital">Подарить</a>
+      </div>
+      <div class="price-box">
+        <span class="tag">Лучший подарок</span>
+        <h3>С печатной книгой</h3>
+        <div class="price">6 990 ₽</div>
+        <div class="price-note">всё из цифровой + книга в твёрдой обложке</div>
+        <ul>
+          <li>Всё, что входит в цифровую версию</li>
+          <li>1 экземпляр печатной книги в твёрдой обложке</li>
+          <li>Доставка книги по России</li>
+          <li>Подарочный сертификат с QR-кодом</li>
+        </ul>
+        <a class="btn gold" href="https://t.me/istoriya_zhizni_bot?start=buy_print">Подарить</a>
+      </div>
     </div>
+    <p class="extra">Дополнительные печатные экземпляры для родственников — от 3 990 ₽ за каждый. Печатную книгу можно заказать и позже, к цифровой версии.<br>Сертификат приходит сразу после оплаты — успеете вручить к празднику.</p>
   </div>
 </section>
 
@@ -267,8 +290,8 @@
     <div class="faq">
       <details><summary>Мама не очень дружит с телефоном. Справится?</summary>
         <p>Да. Нужно только нажимать кнопку и говорить, как в обычном голосовом сообщении. При вручении подарка помогите открыть бота по QR-коду — дальше всё просто.</p></details>
-      <details><summary>Что если у родителя нет Telegram?</summary>
-        <p>Его можно установить за пару минут при вручении подарка. Если это невозможно — напишите нам до покупки, подскажем вариант.</p></details>
+      <details><summary>Что нужно родителю, чтобы отвечать?</summary>
+        <p>Смартфон с Telegram. Установить его можно бесплатно за несколько минут — вместе с сертификатом мы пришлём простую инструкцию в картинках. Если родитель совсем не пользуется смартфоном, Книга жизни пока не подойдёт.</p></details>
       <details><summary>А если родитель не захочет отвечать на какой-то вопрос?</summary>
         <p>Вопрос можно пропустить или попросить другой. Никакого давления — только мягкие напоминания.</p></details>
       <details><summary>Можно подарить папе, бабушке или дедушке?</summary>
@@ -278,7 +301,7 @@
       <details><summary>Когда будет готова книга?</summary>
         <p>Через год, когда наберутся ответы на вопросы. Если нужно к определённой дате — например, к юбилею, — напишите нам, ускорим.</p></details>
       <details><summary>Можно заказать несколько экземпляров книги?</summary>
-        <p>Да, дополнительные экземпляры можно заказать для всех родственников.</p></details>
+        <p>Да. Один экземпляр входит в тариф «С печатной книгой», каждый дополнительный — от 3 990 ₽. Если вы выбрали цифровую версию, печатную книгу можно заказать позже.</p></details>
       <details><summary>Как вручить подарок?</summary>
         <p>После оплаты вы получите сертификат с QR-кодом. Распечатайте его и положите в открытку или перешлите в мессенджере.</p></details>
     </div>
@@ -298,7 +321,7 @@
 <footer>
   <div class="wrap">
     <div>© 2026 Книга жизни · Самозанятый [ФИО], ИНН [ИНН]</div>
-    <div><a href="mailto:hello@moya-kniga-zhizni.ru">hello@moya-kniga-zhizni.ru</a></div>
+    <div><a href="https://t.me/istoriya_zhizni_bot?start=support">Поддержка в Telegram</a></div>
     <div><a href="oferta.html">Оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
